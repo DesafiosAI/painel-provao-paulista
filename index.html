@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provão Paulista na URE</title>
+<meta name="claude:search" content="Painel de consulta do Provão Paulista por escola de Ensino Médio de uma regional de ensino, edições de 2023 a 2025. Mostra a posição de cada escola frente à média das escolas de mesma jornada, os grupos por terço, as áreas do conhecimento, a página de cada escola e a verificação de resultados atípicos. Barras, tabelas e abas, em tema claro e escuro.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light;
+  --page:#f3f5f8; --surface:#fff; --ink:#171a1f; --ink-2:#5d6470; --line:#e3e6eb; --axis:#c0c5cd; --accent:#1b64be; --wash:#eef2f7;
+  --atencao:#b3261e; --atencao-bg:#fdecea; --inter:#5d6470; --inter-bg:#eceef2; --destaque:#006c10; --destaque-bg:#e4f4e6;
+  --acima:#1b64be; --abaixo:#b85a00; --ac:27,100,190; --ab:184,90,0;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
+  --page:#0c0d0f; --surface:#191919; --ink:#efefef; --ink-2:#a0a4ab; --line:#303236; --axis:#4a4d52; --accent:#6aabf1; --wash:#222428;
+  --atencao:#f08080; --atencao-bg:#3a1d1c; --inter:#b4b8bf; --inter-bg:#2a2c30; --destaque:#53c556; --destaque-bg:#17301a;
+  --acima:#4a90dd; --abaixo:#c9742a; --ac:74,144,221; --ab:201,116,42; } }
+:root[data-theme="dark"] { color-scheme: dark;
+  --page:#0c0d0f; --surface:#191919; --ink:#efefef; --ink-2:#a0a4ab; --line:#303236; --axis:#4a4d52; --accent:#6aabf1; --wash:#222428;
+  --atencao:#f08080; --atencao-bg:#3a1d1c; --inter:#b4b8bf; --inter-bg:#2a2c30; --destaque:#53c556; --destaque-bg:#17301a;
+  --acima:#4a90dd; --abaixo:#c9742a; --ac:74,144,221; --ab:201,116,42; }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:var(--page); color:var(--ink); font:400 15px/1.5 var(--body); }
+.wrap { max-width:1160px; margin:0 auto; padding:20px 16px 48px; display:flex; flex-direction:column; gap:16px; }
+h1 { font:600 32px/1.1 var(--display); margin:0; } h2 { font:600 20px/1.2 var(--display); margin:0; } h3 { font:600 15px/1.3 var(--body); margin:0; }
+p, ul { margin:0; } p { max-width:82ch; } a { color:var(--accent); } [hidden] { display:none !important; }
+.muted { color:var(--ink-2); } .small { font-size:13px; }
+.num, td { font-variant-numeric:tabular-nums; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+.abas { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--axis); }
+.abas a { flex:none; padding:10px 14px; color:var(--ink-2); text-decoration:none; font-weight:500; border-bottom:3px solid transparent; }
+.abas a[aria-current] { color:var(--ink); border-color:var(--accent); }
+.barra { display:flex; flex-wrap:wrap; gap:12px 20px; } .campo { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--ink-2); }
+.seg { display:inline-flex; border:1px solid var(--axis); border-radius:8px; overflow:hidden; background:var(--surface); align-self:flex-start; }
+.seg button { font:500 14px var(--body); min-height:42px; padding:7px 13px; border:0; background:transparent; color:var(--ink); cursor:pointer; }
+.seg button + button { border-left:1px solid var(--line); } .seg button[aria-pressed="true"] { background:var(--accent); color:var(--surface); }
+select { font:400 16px var(--body); color:var(--ink); background:var(--surface); border:1px solid var(--axis); border-radius:8px; min-height:42px; padding:7px 10px; width:min(100%,420px); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.nums { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px 24px; } .nums b { display:block; font:600 27px/1.1 var(--body); } .nums span { font-size:13px; color:var(--ink-2); }
+.tag { display:inline-block; font-size:12px; font-weight:500; padding:1px 8px; border-radius:9px; white-space:nowrap; }
+.tag.atencao, .tag.inter, .tag.destaque { background:var(--inter-bg); color:var(--ink); } .tag.est { background:var(--accent); color:var(--surface); } .tag.alerta { color:var(--ink-2); border:1px solid var(--axis); }
+.gr { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; padding-top:12px; border-top:1px solid var(--line); }
+.dv { display:grid; grid-template-columns:minmax(0,330px) minmax(0,1fr) 64px 104px; gap:12px; align-items:center; padding:4px 0; font-size:13.5px; }
+.dv:hover { background:var(--wash); } .dv a { text-decoration:none; font-weight:500; } .dv .tag { font-size:11px; padding:0 6px; } .dv > :nth-child(n+3) { text-align:right; } .dv > :nth-child(3) { font-weight:600; }
+.dvt { position:relative; height:18px; } .dvt::before { content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis); }
+.dvt i { position:absolute; top:3px; height:12px; } .dvt i.p { left:50%; background:var(--acima); border-radius:0 4px 4px 0; } .dvt i.n { right:50%; background:var(--abaixo); border-radius:4px 0 0 4px; }
+.dvt u { position:absolute; top:8px; height:2px; background:var(--ink); } .dvt u::before, .dvt u::after { content:""; position:absolute; top:-3px; height:8px; width:2px; background:var(--ink); } .dvt u::before { left:0; } .dvt u::after { right:0; }
+.dvt b { position:absolute; top:0; font-size:12.5px; font-weight:500; line-height:18px; white-space:nowrap; }
+.cab { color:var(--ink-2); font-size:12.5px; } .cab:hover { background:none; } .cab > :nth-child(2) { text-align:center; } .cab > :nth-child(3) { font-weight:400; }
+.leg { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13px; color:var(--ink-2); } .leg i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+.tw { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { padding:7px 8px; text-align:right; border-bottom:1px solid var(--line); } th { font-weight:500; color:var(--ink-2); font-size:12.5px; vertical-align:bottom; } td { white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; white-space:normal; min-width:190px; } th.l, td.l { text-align:left; white-space:normal; } td a { text-decoration:none; font-weight:500; }
+th button { font:inherit; color:inherit; background:none; border:0; padding:4px 0; cursor:pointer; text-align:inherit; } th[aria-sort="descending"] button::after { content:" ↓"; } th[aria-sort="ascending"] button::after { content:" ↑"; }
+.q td, .q th { text-align:center; } .q td { font-size:15px; } .q td small { display:block; font-size:12px; color:var(--ink-2); } .q td:first-child, .q th:first-child { min-width:90px; text-align:left; } .q .co { box-shadow:inset 0 0 0 2px var(--ink-2); }
+.duas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:16px; align-items:start; }
+li + li { margin-top:6px; } ul { padding-left:18px; max-width:82ch; } section { display:flex; flex-direction:column; gap:16px; }
+@media (max-width:640px) { h1 { font-size:26px; } .card { padding:12px; } .dv { grid-template-columns:minmax(0,1fr) 58px 72px; gap:2px 8px; } .dv > :first-child { grid-column:1/-1; } .cab > :first-child { display:none; } .campo, .seg { width:100%; } .seg button { flex:1; padding:7px 4px; } th:first-child, td:first-child { min-width:140px; } .tw .fix th:first-child, .tw .fix td:first-child { position:sticky; left:0; background:var(--surface); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Provão Paulista nas escolas da URE</h1>
+    <p class="muted">Escolas estaduais com Ensino Médio, edições de 2023, 2024 e 2025. A prova não tem escala de proficiência nem níveis como os do Saeb, então o painel mostra a posição de cada escola frente às de mesma jornada. Estar acima da média do grupo não quer dizer bom resultado: em nenhuma escola, série ou edição a média chega à metade da prova.</p>
+  </header>
+  <nav class="abas" id="abas" aria-label="Seções do painel"><a href="#posicao">Posição das escolas</a><a href="#areas">Áreas</a><a href="#escola">Por escola</a><a href="#atipicos">Resultados atípicos</a><a href="#leitura">Como ler</a></nav>
+  <div class="barra" id="filtros">
+    <div class="campo">Edição<div class="seg" id="f-ano" role="group" aria-label="Edição"><button data-v="2025">2025</button><button data-v="2024">2024</button><button data-v="2023">2023</button></div></div>
+    <div class="campo">Série<div class="seg" id="f-serie" role="group" aria-label="Série"><button data-v="1">1ª série</button><button data-v="2">2ª série</button><button data-v="3">3ª série</button></div></div>
+    <div class="campo">Jornada (cada grupo só se compara com ele mesmo)<div class="seg" id="f-jor" role="group" aria-label="Jornada"><button data-v="parc">Tempo parcial</button><button data-v="pei">Escolas PEI</button></div></div>
+  </div>
+
+  <section id="s-posicao">
+    <div class="card"><div class="nums" id="p-nums"></div></div>
+    <div class="card"><h2>Destaques estatísticos</h2>
+      <p>A escola recebe <span class="tag est">★ Destaque estatístico</span> quando passa em dois testes ao mesmo tempo:</p>
+      <ul><li><b>Resultado:</b> está acima da média do grupo além da margem de 95%.</li><li><b>Avanço:</b> os mesmos estudantes, na mesma escola, subiram mais do que os de escolas do grupo que partiram da mesma nota na edição anterior usada como base, também além da margem.</li></ul>
+      <p>Os testes são repetidos sem os resultados atípicos, e a escola precisa passar de novo. A etiqueta depende ainda de verificações adicionais de consistência.</p>
+      <div id="p-dest"></div>
+      <p class="small muted">O destaque é relativo: é indício de que a escola faz os estudantes avançarem mais que as comparáveis, não que o nível de acertos já seja bom. O Inse não é descontado no teste de resultado.</p></div>
+    <div class="card"><h2>Critério dos grupos</h2>
+      <p><b>Índice</b> é o percentual médio de acertos nas questões objetivas, entre os estudantes presentes nos dois dias. As escolas da jornada escolhida são ordenadas por ele e divididas em três partes. A <b>média do grupo</b> é ponderada pelo número de presentes: cada estudante pesa igual, então uma escola com 500 presentes conta mais que uma com 50. A ordem das escolas não usa o tamanho; por isso a lista mostra os presentes de cada uma, e médias de poucos estudantes pedem cautela.</p>
+      <div id="p-crit" class="tw"></div><p class="small" id="p-aviso"></p>
+      <p class="small muted">Os terços são critério deste painel, não da Seduc-SP. Eles indicam só a ordem entre as escolas, não se o resultado é bom. Os documentos consultados não trazem nota de corte para a média da escola; a metade da prova entra aqui como referência simples.</p></div>
+    <div class="card"><h2 id="p-tit"></h2>
+      <div class="leg"><span><i style="background:var(--acima)"></i>acima da média do grupo</span><span><i style="background:var(--abaixo)"></i>abaixo da média do grupo</span><span>traço fino = margem de 95%</span><span>p.p. = pontos percentuais</span></div>
+      <p class="small">Se o traço fino não cruza a linha central, a diferença para o grupo é firme. Se cruza, ela cabe na oscilação normal.</p>
+      <div id="p-lista"></div></div>
+  </section>
+
+  <section id="s-areas">
+    <div class="card"><h2 id="a-tit"></h2><p>Cada célula é a diferença, em pontos percentuais, entre o acerto da escola e a média das escolas de mesma jornada naquela área. Compare as escolas dentro de uma coluna. Os percentuais brutos de duas áreas não se comparam, porque a dificuldade das questões é diferente.</p>
+      <div class="leg"><span><i style="background:rgba(var(--ac),.5)"></i>acima da média</span><span><i style="background:rgba(var(--ab),.5)"></i>abaixo da média</span><span>Metade ou mais: estudantes que acertaram ao menos metade da prova</span><span>Clique no título da coluna para ordenar</span></div>
+      <div class="tw"><table class="fix" id="a-tab"><thead></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <section id="s-escola">
+    <label class="campo">Escola<select id="e-sel"></select></label>
+    <div id="e-corpo" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
+  <section id="s-atipicos">
+    <div class="card"><h2 id="t-tit"></h2><div class="nums" id="t-nums"></div>
+      <p><b>O que é resultado atípico.</b> O número de acertos do estudante fica muito acima do que se espera pelo resultado dele próprio em uma edição anterior: mais de três desvios-padrão, algo como 20 acertos a mais em 90. O critério é o da Nota Técnica da Rede Escola Pública e Universidade (setembro de 2026), que aponta fraude sistêmica no Provão Paulista na rede estadual. A Seduc-SP contesta essa conclusão.</p>
+      <p><b>O que ele não prova.</b> A própria Nota Técnica afirma que o critério é operacional e não permite conclusão sobre um estudante. O sinal relevante é a concentração em uma escola.</p></div>
+    <div class="card"><h2>URE e rede estadual</h2><div class="tw"><table id="t-comp"></table></div>
+      <p class="small muted">A linha da 2ª série em 2025 é uma extensão deste painel: a Nota Técnica não a calculou, porque só usa 2023 como ano de referência.</p></div>
+    <div class="card" id="t-lista"><h2>Escolas da URE com três ou mais resultados atípicos</h2><p>Estão aqui só as escolas em que a proporção também passa a da rede na mesma série e edição. Todas ficam bem abaixo da faixa de 20% que a Nota Técnica destaca. Serve para conferir a aplicação, não para concluir irregularidade.</p>
+      <div class="tw"><table id="t-esc"></table></div><p class="small muted">Contagens de 1 ou 2 estudantes aparecem só na página da escola, sem o número exato.</p></div>
+  </section>
+
+  <section id="s-leitura">
+    <div class="card"><h2>Como ler este painel</h2><ul>
+      <li><b>Posição não é qualidade.</b> Uma escola pode estar no terço superior e ainda ter resultado baixo, porque o grupo todo acerta pouco. Para o nível do resultado, olhe o percentual de acertos e a proporção de estudantes que acertaram metade da prova ou mais.</li>
+      <li><b>O acerto bruto não mede evolução.</b> A prova muda a cada edição e a dificuldade também. A subida do percentual de 2024 para 2025 aparece em quase toda a URE e não indica, sozinha, mais aprendizagem. O que se pode acompanhar é a posição da escola em relação ao seu grupo.</li>
+      <li><b>Margem de 95%.</b> Ela cresce quando há poucos presentes ou quando as notas variam muito dentro da escola. Descreve o quanto a média oscilaria por acaso, por exemplo com outra turma. Para os estudantes que fizeram a prova, a média é exata. Com dezenas de escolas testadas, uma ou outra pode passar em um teste isolado por acaso; por isso o destaque exige dois.</li>
+      <li><b>Destaque não prova a causa.</b> O avanço compara estudantes com a mesma nota de partida, o que reduz o efeito do perfil de entrada, mas não elimina o de Inse, frequência ou transferências. Destaque repetido em várias séries e edições é evidência mais forte.</li>
+      <li><b>O acaso rende cerca de 20%.</b> São cinco alternativas por questão, o que dá 18 acertos em 90 para quem responde sem saber. Médias perto disso trazem pouca informação sobre o que o estudante aprendeu.</li>
+      <li><b>Não é Saeb nem SARESP.</b> Os cortes de Básico, Adequado e Avançado não se aplicam aqui.</li>
+      <li><b>PEI e tempo parcial não se comparam.</b> Médias, grupos e diferenças são calculados dentro de cada jornada. A lista de escolas PEI é a atual e foi aplicada às três edições.</li>
+      <li><b>Participação.</b> É a proporção de estudantes válidos que fizeram os dois dias de prova. Quando ela é baixa, a média pode representar mal a escola. O painel marca as que ficam abaixo de 70%, um limite escolhido aqui.</li>
+      <li><b>Escolas pequenas oscilam mais.</b> Com menos de 30 presentes, poucos estudantes mudam a média. Resultados com menos de 10 presentes foram omitidos.</li>
+      <li><b>Ensino noturno e Inse.</b> O percentual de estudantes no noturno e o nível socioeconômico estão nas tabelas porque ajudam a entender a posição. O índice não desconta nenhum dos dois.</li></ul></div>
+    <div class="card"><h2>O que a prova contém</h2><p>São 90 questões de múltipla escolha em dois dias. Desde 2024: Língua Portuguesa (18), Língua Inglesa (6), Ciências da Natureza (24), Matemática (18) e Ciências Humanas (24). Em 2023: 20, 4, 24, 20 e 22. Os microdados de 2025 consideram só 88 questões na 2ª série (uma a menos em Matemática e uma em Geografia) e na 3ª (duas a menos em Biologia), e os percentuais seguem esse total. A 3ª série faz também a redação. Pela Resolução Seduc nº 58/2026, o Provão integra o SARESP como avaliação em larga escala e tem caráter de vestibular, para ingresso no ensino superior.</p></div>
+    <div class="card"><h2>Sobre os dados de 2025</h2><p>A versão de agosto de 2026 dos microdados da Seduc-SP, a mais recente a que este painel teve acesso, omite o desempenho da 3ª série de 2025. O painel usa a versão de maio de 2026, que ainda o trazia. Na 1ª e na 2ª série, os acertos das duas versões são idênticos em toda a URE.</p>
+</div>
+  </section>
+  <p class="small muted"><a href="https://github.com/DesafiosAI/painel-provao-paulista#créditos-dos-dados">Créditos</a></p>
+</div>
+<script src="dados.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.PROVAO, PUB = !P.atip.length,  $ = function (i) { return document.getElementById(i); };
+  var AR = [['LP', 'Língua Portuguesa', 6], ['LI', 'Língua Inglesa', 7], ['CN', 'Ciências da Natureza', 8], ['MT', 'Matemática', 9], ['CH', 'Ciências Humanas', 10]];
+  var GR = { destaque: ['▲ Terço superior', 'As de maior índice no grupo'], inter: ['● Terço do meio', 'As do meio da lista'], atencao: ['▼ Terço inferior', 'As de menor índice no grupo'] };
+  var E = {}; P.escolas.forEach(function (e) { E[e[0]] = { cod: e[0], nome: e[1], pei: e[2], inse: e[3], jor: e[2] ? 'pei' : 'parc' }; });
+  var NJ = { parc: 'escolas de tempo parcial', pei: 'escolas PEI' };
+  var st = { ano: 2025, serie: 3, jor: 'parc', esc: null, sort: 'idx', dir: -1 };
+  var f1 = function (x) { return x == null ? '–' : x.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+  var pct = function (x) { return x == null ? '–' : f1(x) + '%'; };
+  var sg = function (x) { return x == null ? '–' : (Math.abs(x) < 0.05 ? '0,0' : (x > 0 ? '+' : '−') + f1(Math.abs(x))); };
+  var int = function (x) { return x.toLocaleString('pt-BR'); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // grupos já calculados: ano-série-jornada -> { rs, med }
+  var G = {}, R = {};
+  P.linhas.forEach(function (l) {
+    var r = { ano: l[0], cod: l[1], serie: l[2], prev: l[3], n: l[4], idx: l[5], red: l[11], not: l[12], met: l[13], m: l[14], part: 100 * l[4] / l[3], e: E[l[1]] };
+    AR.forEach(function (a) { r[a[0]] = l[a[2]]; });
+    var k = [r.ano, r.serie, r.e.jor].join('-'); (G[k] = G[k] || { rs: [] }).rs.push(r); R[[r.ano, r.serie, r.cod].join('-')] = r;
+  });
+  Object.keys(G).forEach(function (k) {
+    var g = G[k], n = g.rs.length, t = Math.round(n / 3); g.med = {};
+    ['idx', 'LP', 'LI', 'CN', 'MT', 'CH', 'red', 'met'].forEach(function (c) { var s = 0, w = 0; g.rs.forEach(function (r) { if (r[c] != null) { s += r[c] * r.n; w += r.n; } }); g.med[c] = w ? s / w : null; });
+    g.n = g.rs.reduce(function (a, r) { return a + r.n; }, 0); g.part = 100 * g.n / g.rs.reduce(function (a, r) { return a + r.prev; }, 0);
+    g.rs.sort(function (a, b) { return b.idx - a.idx; }).forEach(function (r, i) { r.pos = i + 1; r.tot = n; r.g = i < t ? 'destaque' : i >= n - t ? 'atencao' : 'inter'; r.d = r.idx - g.med.idx; r.da = {}; AR.forEach(function (a) { r.da[a[0]] = r[a[0]] - g.med[a[0]]; }); });
+  });
+  // destaque estatístico: acima do grupo além da margem, e avanço dos mesmos estudantes também além da margem (inclusive sem os atípicos)
+  var AV = {}; P.av.forEach(function (a) { AV[[a[0], a[1], a[2]].join('-')] = { n: a[3], d: a[4], m: a[5], sem: a[6] }; });
+  Object.keys(R).forEach(function (k) { var r = R[k]; r.av = AV[k]; r.firme = r.d > r.m ? 1 : r.d < -r.m ? -1 : 0; r.dest = r.firme > 0 && !!r.av && r.av.d > r.av.m && !!r.av.sem; });
+  var seloD = function (r) { return !r.dest ? '' : r.av.sem === 2 ? ' <span class="tag alerta">☆ Destaque a verificar</span>' : ' <span class="tag est">★ Destaque estatístico</span>'; };
+  var pm = function (d, m) { return sg(d) + ' ± ' + f1(m); };
+  var AT = {}; P.atip.forEach(function (a) { AT[[a[0], a[1], a[2]].join('-')] = a; });
+  var grupo = function () { return G[[st.ano, st.serie, st.jor].join('-')]; };
+  var tag = function (g) { return '<span class="tag ' + g + '">' + GR[g][0] + '</span>'; };
+  var alertas = function (r) { return (r.part < 70 ? ' <span class="tag alerta">participação ' + Math.round(r.part) + '%</span>' : '') + (r.n < 30 ? ' <span class="tag alerta">' + r.n + ' presentes</span>' : ''); };
+  var link = function (e) { return '<a href="#escola-' + e.cod + '">' + esc(e.nome) + '</a>'; };
+  var barra = function (d, mx, m) { var w = Math.min(100, 100 * Math.abs(d) / mx) * 0.38, s = d >= 0; if (m) { var q = 0.38 * 100 / mx, a = 50 + (d - m) * q, z = 50 + (d + m) * q, f = s ? z : 100 - a; return '<div class="dvt" title="' + pm(d, m) + ' p.p."><i class="' + (s ? 'p' : 'n') + '" style="width:' + w.toFixed(2) + '%"></i><u style="left:' + a.toFixed(2) + '%;width:' + (z - a).toFixed(2) + '%"></u><b style="' + (s ? 'left' : 'right') + ':calc(' + f.toFixed(2) + '% + 6px)">' + sg(d) + '</b></div>'; } return '<div class="dvt"><i class="' + (s ? 'p' : 'n') + '" style="width:' + w.toFixed(2) + '%"></i><b style="' + (s ? 'left' : 'right') + ':calc(50% + ' + w.toFixed(2) + '% + 6px)">' + sg(d) + '</b></div>'; };
+  var cor = function (d, mx) { return d == null ? '' : 'background:rgba(var(--' + (d >= 0 ? 'ac' : 'ab') + '),' + (0.55 * Math.min(1, Math.abs(d) / mx)).toFixed(2) + ')'; };
+  var quando = function () { return st.serie + 'ª série, ' + st.ano + ', ' + NJ[st.jor]; };
+
+  function posicao() {
+    var g = grupo(), mx = Math.max.apply(null, g.rs.map(function (r) { return Math.abs(r.d) + r.m; }));
+    $('p-nums').innerHTML = [[g.rs.length, NJ[st.jor] + ' com resultado'], [int(g.n), 'estudantes presentes nos dois dias'], [pct(g.part), 'participação'], [pct(g.med.idx), 'média de acertos do grupo (o acaso rende cerca de 20%)'], [pct(g.med.met), 'dos estudantes acertaram metade da prova ou mais']]
+      .map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+    $('p-crit').innerHTML = '<table><thead><tr><th>Grupo</th><th class="l">Critério</th><th>Índice nesta seleção</th><th>Escolas</th></tr></thead><tbody>' + Object.keys(GR).map(function (k) {
+      var v = g.rs.filter(function (r) { return r.g === k; }), a = v[v.length - 1].idx, b = v[0].idx;
+      return '<tr><td>' + tag(k) + '</td><td class="l">' + GR[k][1] + '</td><td>' + (k === 'destaque' ? pct(a) + ' ou mais' : k === 'atencao' ? 'até ' + pct(b) : pct(a) + ' a ' + pct(b)) + '</td><td>' + v.length + '</td></tr>'; }).join('') + '</tbody></table>';
+    var ds = g.rs.filter(function (r) { return r.dest; });
+    $('p-dest').innerHTML = st.serie === 1 ? '<p>Na 1ª série não há edição anterior para medir o avanço, então não há destaque. ' + g.rs.filter(function (r) { return r.firme > 0; }).length + ' escolas estão acima do grupo além da margem.</p>' : st.ano === 2023 ? '<p>2023 foi a primeira edição, então não há avanço a medir nem destaque.</p>' : !ds.length ? '<p>Nenhuma escola desta seleção passa nos dois testes.</p>' :
+      '<div class="tw"><table class="fix"><thead><tr><th>Escola</th><th>Presentes</th><th>% acertos</th><th>Resultado frente ao grupo (p.p.)</th><th>Avanço frente ao grupo (p.p.)</th><th>Estudantes no teste de avanço</th>' + (PUB ? '' : '<th>Atípicos</th>') + '</tr></thead><tbody>' + ds.map(function (r) { var at = AT[[r.ano, r.serie, r.cod].join('-')]; return '<tr><td>' + link(r.e) + seloD(r) + (r.n < 30 ? ' <span class="tag alerta">poucos estudantes</span>' : '') + (r.part < 70 ? ' <span class="tag alerta">participação ' + Math.round(r.part) + '%</span>' : '') + '</td><td>' + r.n + '</td><td>' + pct(r.idx) + '</td><td>' + pm(r.d, r.m) + '</td><td>' + pm(r.av.d, r.av.m) + '</td><td>' + r.av.n + '</td>' + (PUB ? '' : '<td>' + (!at ? '–' : at[4] < 0 ? '1 ou 2' : at[4]) + '</td>') + '</tr>'; }).join('') + '</tbody></table></div>';
+    var perto = g.rs[0].idx - g.rs[g.rs.length - 1].idx;
+    $('p-aviso').textContent = 'Entre a primeira e a última escola há ' + f1(perto) + ' pontos percentuais, o equivalente a cerca de ' + Math.round(perto * 0.9) + ' questões em 90. Perto dos limites, a diferença entre um grupo e outro é pequena.' + (g.rs.length < 18 ? ' Como são só ' + g.rs.length + ' escolas, uma ou duas mudam a divisão: olhe a ordem e a diferença, mais do que o grupo.' : '');
+    $('p-tit').textContent = 'Diferença para a média do grupo: ' + quando();
+    $('p-lista').innerHTML = '<div class="dv cab"><span>Escola</span><span>diferença para a média do grupo, em p.p.</span><span>% acertos</span><span>acertaram metade ou mais</span></div>' + Object.keys(GR).map(function (k) {
+      return '<div class="gr">' + tag(k) + '</div>' + g.rs.filter(function (r) { return r.g === k; }).map(function (r) {
+        return '<div class="dv"><span>' + r.pos + '. ' + link(r.e) + seloD(r) + ' <span class="small muted" style="white-space:nowrap">' + int(r.n) + ' presentes</span>' + (r.n < 30 ? ' <span class="tag alerta">poucos estudantes</span>' : '') + (r.part < 70 ? ' <span class="tag alerta">participação ' + Math.round(r.part) + '%</span>' : '') + '</span>' + barra(r.d, mx, r.m) + '<span>' + pct(r.idx) + '</span><span>' + pct(r.met) + '</span></div>'; }).join(''); }).join('');
+  }
+
+  function areas() {
+    var g = grupo(), red = st.serie === 3;
+    $('a-tit').textContent = 'Áreas do conhecimento: ' + quando();
+    var C = [['nome', 'Escola', function (r) { return r.e.nome; }], ['idx', 'Índice', function (r) { return r.idx; }], ['met', 'Metade ou mais', function (r) { return r.met; }]].concat(AR.map(function (a) { return [a[0], a[1], function (r) { return r.da[a[0]]; }]; }));
+    if (red) C.push(['red', 'Redação (0 a 10)', function (r) { return r.red; }]);
+    C.push(['part', 'Participação', function (r) { return r.part; }], ['n', 'Presentes', function (r) { return r.n; }]);
+    if (st.jor === 'parc') C.push(['not', 'Noturno', function (r) { return r.not; }]);
+    C.push(['inse', 'Inse', function (r) { return { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7 }[r.e.inse] || null; }]);
+    var c = C.filter(function (x) { return x[0] === st.sort; })[0] || C[1], t = $('a-tab');
+    t.tHead.innerHTML = '<tr>' + C.map(function (x) { return '<th' + (x === c ? ' aria-sort="' + (st.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-s="' + x[0] + '">' + x[1] + '</button></th>'; }).join('') + '</tr>';
+    var ln = g.rs.slice().sort(function (a, b) { var x = c[2](a), y = c[2](b); if (x == null) return y == null ? 0 : 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y, 'pt-BR') : x - y) * st.dir; });
+    t.tBodies[0].innerHTML = '<tr><td><b>Média do grupo (% de acertos)</b></td><td><b>' + pct(g.med.idx) + '</b></td><td><b>' + pct(g.med.met) + '</b></td>' + AR.map(function (a) { return '<td><b>' + pct(g.med[a[0]]) + '</b></td>'; }).join('') + (red ? '<td><b>' + f1(g.med.red) + '</b></td>' : '') + '<td>' + pct(g.part) + '</td><td>' + int(g.n) + '</td>' + (st.jor === 'parc' ? '<td></td>' : '') + '<td></td></tr>' +
+      ln.map(function (r) { return '<tr><td>' + link(r.e) + '</td><td>' + pct(r.idx) + '</td><td>' + pct(r.met) + '</td>' + AR.map(function (a) { var d = r.da[a[0]]; return '<td style="' + cor(d, 12) + '">' + sg(d) + '</td>'; }).join('') + (red ? '<td>' + f1(r.red) + '</td>' : '') + '<td>' + pct(r.part) + '</td><td>' + r.n + '</td>' + (st.jor === 'parc' ? '<td>' + r.not + '%</td>' : '') + '<td>' + (r.e.inse || '–') + '</td></tr>'; }).join('');
+  }
+
+  function escola() {
+    var e = E[st.esc], h = '', S = [1, 2, 3], A = [2023, 2024, 2025]; $('e-sel').value = e.cod;
+    var ult = A.slice().reverse().filter(function (a) { return S.some(function (s) { return R[[a, s, e.cod].join('-')]; }); })[0];
+    h += '<div class="card"><h2>' + esc(e.nome) + '</h2><p class="muted">' + (e.pei ? 'Escola PEI de ' + e.pei + ' horas' : 'Tempo parcial') + (e.inse ? ', Inse nível ' + e.inse : '') + '. Comparada só com ' + NJ[e.jor] + ' da URE.' + (ult < 2025 ? ' Sem resultado em 2025; os últimos são de ' + ult + '.' : '') + '</p>' +
+      '<h3>Posição frente ao grupo nas três edições</h3><p class="small muted">Diferença para a média do grupo, em pontos percentuais, com a ordem da escola e o número de presentes. O contorno marca a turma que entrou na 1ª série em 2023 e chegou à 3ª em 2025.</p>' +
+      '<div class="tw"><table class="q"><thead><tr><th>Série</th>' + A.map(function (a) { return '<th>' + a + '</th>'; }).join('') + '</tr></thead><tbody>' + S.map(function (s) { return '<tr><td>' + s + 'ª série</td>' + A.map(function (a) { var r = R[[a, s, e.cod].join('-')]; var co = a - 2022 === s ? ' class="co"' : ''; return r ? '<td' + co + ' style="' + cor(r.d, 10) + '"><b>' + sg(r.d) + '</b><small style="color:inherit">' + r.pos + 'ª de ' + r.tot + ', ' + r.n + ' pres.</small></td>' : '<td' + co + '>–</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></div>';
+    h += '<div class="duas">' + S.map(function (s) { var r = R[[ult, s, e.cod].join('-')]; if (!r) return '';
+      var v = AR.map(function (a) { return [a[1], r.da[a[0]], r[a[0]]]; }).sort(function (a, b) { return a[1] - b[1]; });
+      var g = G[[ult, s, e.jor].join('-')], at = AT[[ult, s, e.cod].join('-')];
+      return '<div class="card"><h3>' + s + 'ª série em ' + ult + ' ' + tag(r.g) + seloD(r) + alertas(r) + '</h3><p class="small">Índice ' + pct(r.idx) + ' (média do grupo: ' + pct(g.med.idx) + '). Acertaram metade da prova ou mais: ' + pct(r.met) + ' dos estudantes (no grupo, ' + pct(g.med.met) + '). Diferença para o grupo: ' + pm(r.d, r.m) + ' p.p., ' + (r.firme ? 'além da margem' : 'dentro da margem') + '.' + (r.av ? ' Avanço dos mesmos ' + r.av.n + ' estudantes frente ao grupo: ' + pm(r.av.d, r.av.m) + ' p.p.' : '') + ' Participação de ' + pct(r.part) + ', com ' + r.n + ' de ' + r.prev + ' estudantes nos dois dias.' + (r.not ? ' ' + r.not + '% no noturno.' : '') + (r.red != null ? ' Redação: ' + f1(r.red) + ' (média do grupo: ' + f1(g.med.red) + ').' : '') + '</p>' +
+        '<div><div class="dv cab" style="grid-template-columns:minmax(0,150px) minmax(0,1fr) 72px"><span>Área, da mais distante para baixo</span><span>diferença, p.p.</span><span>% acertos</span></div>' + v.map(function (x) { return '<div class="dv" style="grid-template-columns:minmax(0,150px) minmax(0,1fr) 72px"><span style="grid-column:auto">' + x[0] + '</span>' + barra(x[1], Math.max(12, Math.abs(v[0][1]), Math.abs(v[4][1]))) + '<span>' + pct(x[2]) + '</span></div>'; }).join('') + '</div>' +
+        (at ? '<p class="small muted">Resultados atípicos: ' + (at[4] < 0 ? '1 ou 2' : at[4] || 'nenhum') + ' entre ' + at[3] + ' estudantes acompanhados desde a edição de ' + (s === 3 ? '2023' : ult - 1) + '.</p>' : '') + '</div>'; }).join('') + '</div>';
+    $('e-corpo').innerHTML = h;
+  }
+
+  function atipicos() {
+    var u = P.ure['2025-3'], r = P.rede['2025-3'], p = function (x) { return (100 * x[1] / x[0]).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; };
+    $('t-tit').textContent = 'A URE tem proporção de resultados atípicos menor que a da rede estadual';
+    $('t-nums').innerHTML = [[p(u), 'dos estudantes da 3ª série da URE em 2025 (' + u[1] + ' de ' + int(u[0]) + ')'], [p(r), 'na rede estadual (' + int(r[1]) + ' de ' + int(r[0]) + ')'], ['0', 'escolas da URE com 30 ou mais estudantes e mais de 20% de atípicos'], [P.faixas['2025-3'][1], 'escolas nessa situação na rede estadual']].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+    $('t-comp').innerHTML = '<thead><tr><th>Série e edição</th><th class="l">Comparada com</th><th>URE</th><th>Rede estadual</th><th>Escolas da rede acima de 20%</th></tr></thead><tbody>' + [['2025-3', '3ª série, 2025', '1ª série, 2023'], ['2025-2', '2ª série, 2025', '1ª série, 2024'], ['2024-3', '3ª série, 2024', '2ª série, 2023'], ['2024-2', '2ª série, 2024', '1ª série, 2023']].map(function (x) { return '<tr><td>' + x[1] + '</td><td class="l">' + x[2] + '</td><td>' + p(P.ure[x[0]]) + '</td><td>' + p(P.rede[x[0]]) + '</td><td>' + P.faixas[x[0]][1] + ' de ' + int(P.faixas[x[0]][0]) + '</td></tr>'; }).join('') + '</tbody>';
+    if (PUB) return;
+    var v = P.atip.filter(function (a) { var q = P.rede[a[0] + '-' + a[1]]; return a[4] >= 3 && a[4] / a[3] > q[1] / q[0]; }).sort(function (a, b) { return b[4] / b[3] - a[4] / a[3]; });
+    $('t-esc').innerHTML = '<thead><tr><th>Escola</th><th class="l">Série e edição</th><th>Atípicos</th><th>Acompanhados</th><th>Proporção</th></tr></thead><tbody>' + v.map(function (a) { return '<tr><td>' + link(E[a[2]]) + '</td><td class="l">' + a[1] + 'ª série, ' + a[0] + '</td><td>' + a[4] + '</td><td>' + a[3] + '</td><td>' + pct(100 * a[4] / a[3]) + '</td></tr>'; }).join('') + '</tbody>';
+  }
+
+  function rota() {
+    var h = location.hash.slice(1) || 'posicao', m = h.match(/^escola-(\d+)$/); if (m && E[m[1]]) { st.esc = +m[1]; h = 'escola'; }
+    if (!$('s-' + h)) h = 'posicao';
+    ['posicao', 'areas', 'escola', 'atipicos', 'leitura'].forEach(function (s) { $('s-' + s).hidden = s !== h; });
+    document.querySelectorAll('#abas a').forEach(function (a) { if (a.hash === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('filtros').hidden = h !== 'posicao' && h !== 'areas';
+    if (h === 'escola') { if (!st.esc) st.esc = grupo().rs[0].cod; escola(); }
+    if (m) window.scrollTo(0, 0);
+  }
+  function pinta() {
+    [['f-ano', 'ano'], ['f-serie', 'serie'], ['f-jor', 'jor']].forEach(function (x) { $(x[0]).querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(st[x[1]]) === b.dataset.v); }); });
+    posicao(); areas();
+  }
+  [['f-ano', 'ano'], ['f-serie', 'serie'], ['f-jor', 'jor']].forEach(function (x) { $(x[0]).addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; st[x[1]] = x[1] === 'jor' ? b.dataset.v : +b.dataset.v; pinta(); }); });
+  $('a-tab').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; var k = b.dataset.s; if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = k === 'nome' ? 1 : -1; } areas(); });
+  $('e-sel').innerHTML = P.escolas.slice().sort(function (a, b) { return a[1].localeCompare(b[1], 'pt-BR'); }).map(function (e) { return '<option value="' + e[0] + '">' + esc(e[1]) + (e[2] ? ' (PEI)' : '') + '</option>'; }).join('');
+  $('e-sel').addEventListener('change', function () { location.hash = 'escola-' + this.value; });
+  window.addEventListener('hashchange', rota);
+  if (PUB) $('t-lista').remove();
+  pinta(); atipicos(); rota();
+})();
+</script>
+</body>
+</html>
